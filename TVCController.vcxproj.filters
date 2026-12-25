@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Controller"><UniqueIdentifier>{B14C7E62-2D53-4D2C-9D5A-7C54B4C2E902}</UniqueIdentifier></Filter>
+    <Filter Include="Shared"><UniqueIdentifier>{93995380-89BD-4B04-88EB-625FBE52EBFB}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="controller\controller_main.cpp"><Filter>Controller</Filter></ClCompile>
+    <ClCompile Include="controller\injector.cpp"><Filter>Controller</Filter></ClCompile>
+    <ClCompile Include="controller\localization.cpp"><Filter>Controller</Filter></ClCompile>
+    <ClCompile Include="controller\settings.cpp"><Filter>Controller</Filter></ClCompile>
+    <ClCompile Include="src\logger.cpp"><Filter>Shared</Filter></ClCompile>
+    <ClCompile Include="src\util.cpp"><Filter>Shared</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="controller\injector.h"><Filter>Controller</Filter></ClInclude>
+    <ClInclude Include="controller\localization.h"><Filter>Controller</Filter></ClInclude>
+    <ClInclude Include="controller\settings.h"><Filter>Controller</Filter></ClInclude>
+    <ClInclude Include="src\logger.h"><Filter>Shared</Filter></ClInclude>
+    <ClInclude Include="src\util.h"><Filter>Shared</Filter></ClInclude>
+    <ClInclude Include="shared\ipc.h"><Filter>Shared</Filter></ClInclude>
+  </ItemGroup>
+</Project>

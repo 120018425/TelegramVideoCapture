@@ -1,0 +1,17 @@
+.vs/
+build/
+formal-build/
+formal-debug/
+formal-target-data*/
+validation/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+TelegramVideoCapture.ini
+logs/
+capture/
+*.iobj
+*.ipdb
+*.ilk
+*.pdb

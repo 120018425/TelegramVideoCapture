@@ -1,0 +1,156 @@
+# Telegram Video Capture
+
+English | [简体中文](README.md)
+
+A local video capture and lifecycle control tool for **Telegram Desktop x64**. The controller injects a DLL directly and captures original media bytes in Telegram's custom FFmpeg I/O layer. It does not rely on the Telegram API, third-party injectors, Qt, or .NET.
+
+![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue) ![C++14](https://img.shields.io/badge/C%2B%2B-14-blue) ![Telegram](https://img.shields.io/badge/Telegram-7.5.4.0-blue) ![UI](https://img.shields.io/badge/UI-Win32-green)
+
+![English UI](docs/images/controller-en-US.png)
+
+## Features
+
+- Detects the Telegram process, PID and version automatically.
+- Initializes and injects the payload with one click, without an external injector.
+- Provides explicit unloading, automatic cleanup on normal controller exit, and a controller-exit monitoring mechanism.
+- Captures original MP4/WebM bytes, writes by logical file offset and validates coverage.
+- Supports EOF completion, repeated-playback merging and resumable partial captures.
+- Native Win32 UI with runtime logs, directory shortcuts and persistent settings.
+- Simplified Chinese and English, with automatic system-language detection and manual switching.
+- UTF-8 external language packs for adding more languages.
+- Stores logs and videos under the application directory by default.
+
+## How It Works
+
+```text
+TelegramVideoCapture.exe (Win32 controller)
+    ├─ Detects Telegram.exe
+    ├─ CreateRemoteThread + LoadLibraryW
+    ├─ Named events: Ready / Unload / Unloaded
+    └─ Controller process-handle monitoring
+              │
+              ▼
+TelegramVideoCapture.dll (inside Telegram)
+    ├─ Validates Telegram version and function signatures
+    ├─ MinHook: File::Context::Read / Seek
+    ├─ Coverage merging, duplicate-playback handling, async writer
+    └─ Cleanup followed by FreeLibraryAndExitThread
+              │
+              ▼
+        capture / logs
+```
+
+The current signatures were validated against:
+
+```text
+Version: 7.5.4.0 x64
+SHA-256: 0AC56AB05EDE2864853C68DB824F3B4B40A4A25E2E96D6EA37F1ABE1E54D03BD
+Read RVA: 0x2C67460
+Seek RVA: 0x2C675E0
+```
+
+New Telegram builds require updated signatures. The payload refuses to install hooks when the version or entry-point machine code does not match.
+
+## Quick Start
+
+1. Restart Telegram if an older test payload is currently loaded.
+2. Keep `TelegramVideoCapture.exe` and `TelegramVideoCapture.dll` in the same directory.
+3. Start the controller. Run it as administrator if process access is denied.
+4. Start Telegram and click **Initialize / Inject DLL**.
+5. Play the video through EOF and wait for `Capture: COMPLETE` in the log.
+6. Click **Open video directory** to inspect the result.
+7. Click **Unload DLL**, or close the controller to clean up.
+
+Automatic injection is disabled by default and can be enabled in settings. Settings are read on the next injection.
+
+## Build
+
+### Requirements
+
+- Windows x64
+- Visual Studio 2017 with the VC++ `v141` toolset
+- Windows 10 SDK
+
+### Steps
+
+1. Open `TelegramVideoCapture.sln` in Visual Studio 2017.
+2. Select **Release / x64**.
+3. Build the entire solution.
+4. Distribute the EXE, DLL and `lang` directory together.
+
+MinHook sources are included, so no separate dependency installation is required.
+
+## Internationalization
+
+Language selection follows this order:
+
+1. The user's saved selection in the configuration file.
+2. The Windows default UI language if no selection exists.
+3. English as the fallback for unsupported languages.
+
+Use the language selector in the upper-right corner. Changes apply immediately and are persisted.
+
+### Add a Language
+
+Create `<language-code>.lang` in the `lang` directory, for example `ja-JP.lang`:
+
+```ini
+LANGUAGE_NAME=日本語
+APP_TITLE=Telegram Video Capture
+RUN_STATUS=Runtime Status
+INJECT_BUTTON=Initialize / Inject DLL
+```
+
+- Use **UTF-8**, with or without a BOM.
+- `LANGUAGE_NAME` is displayed in the language selector.
+- Missing keys use built-in English text.
+- No rebuild is required when adding a language pack.
+
+## Configuration
+
+`TelegramVideoCapture.ini` is generated next to the application:
+
+| Setting | Description |
+|---|---|
+| `Capture.OutputDirectory` | Video output directory |
+| `Capture.IdleSeconds` | Idle timeout before the writer is suspended, 5–86400 seconds |
+| `Capture.AutoComplete` | Read the complete media file at EOF |
+| `Application.AutoInject` | Inject automatically when Telegram is detected |
+| `Application.Language` | UI language code, such as `zh-CN` or `en-US` |
+| `Application.ControllerPid` | Controller PID used for exit monitoring |
+
+## Distribution Layout
+
+```text
+TelegramVideoCapture.exe
+TelegramVideoCapture.dll
+TelegramVideoCapture.ini       # Generated at runtime
+lang/
+  en-US.lang
+  zh-CN.lang
+capture/                       # Default video directory
+logs/                          # Runtime log directory
+```
+
+## Known Limitations
+
+- Media identity currently uses file size. Different videos with exactly the same size can share a capture record. A Telegram document/cache key can replace this in a future version.
+- EOF completion reads the entire media file and can consume additional bandwidth and time.
+- Automatic completion starts only after FFmpeg reaches EOF. Partial playback produces a `.part` file.
+- Special playback paths, secret chats, expired media and view-once content are not guaranteed to work.
+- `.part` files created by older test builds are not merged automatically.
+
+## Usage and Authorization
+
+Save only content that you own or are authorized to save. Follow Telegram's terms of service, channel rules and applicable laws. This project does not provide access to private content or bypass account permissions.
+
+## Third-Party Components
+
+- [MinHook](https://github.com/TsudaKageyu/minhook): function hooking; see `third_party/minhook/LICENSE.txt` for its license.
+- Telegram and Telegram Desktop names and marks belong to their respective owners.
+
+## Donations
+
+If this project helps you, you can support future development and maintenance through Alipay.
+
+![Donate with Alipay](docs/images/donation-alipay.jpg)
