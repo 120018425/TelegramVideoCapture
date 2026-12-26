@@ -1,14 +1,18 @@
-# Telegram Video Capture
+# Telegram Video Capture｜Telegram 视频下载与受限媒体保存工具（Windows x64）
 
 [English](README_EN.md) | 简体中文
 
-面向 **Telegram Desktop x64** 的本地视频捕获与控制工具。控制端直接注入 DLL，在 Telegram 的 FFmpeg 自定义 I/O 层捕获原始媒体字节，不依赖 Telegram API、第三方注入器、Qt 或 .NET。
+**Telegram Video Capture** 是一款面向 **Telegram Desktop x64** 的视频下载与本地捕获工具，适用于 Telegram 视频无法下载、频道开启“禁止保存内容”时需要保存已授权媒体的场景。控制端直接注入 DLL，在 Telegram 的 FFmpeg 自定义 I/O 层捕获原始 MP4/WebM 字节，不依赖 Telegram API、第三方注入器、Qt 或 .NET。
 
 ![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue) ![C++14](https://img.shields.io/badge/C%2B%2B-14-blue) ![Telegram](https://img.shields.io/badge/Telegram-7.5.4.0-blue) ![UI](https://img.shields.io/badge/UI-Win32-green)
 
-![中文界面](docs/images/controller-zh-CN.png)
+![Telegram 视频下载与受限媒体保存工具中文界面](docs/images/controller-zh-CN.png)
 
-## 功能特性
+## Telegram 视频能看却不能下载，怎么办？
+
+Telegram 频道或群组开启“禁止保存内容”后，官方客户端会限制转发、复制和媒体保存，但视频播放仍会使用本地媒体数据。对于你已有权观看并获授权保存的内容，本工具提供一种 **Telegram 视频本地捕获与保存方案**：通过 Windows 图形界面完成注入、捕获和卸载，无需申请 `api_id`、提供账号 Session 或使用第三方注入器。
+
+## Telegram 视频下载与捕获功能
 
 - 自动检测 Telegram 进程、PID 和版本。
 - 一键初始化并注入 DLL，无需第三方注入工具。
@@ -131,6 +135,28 @@ lang/
 capture/                       # 默认视频目录
 logs/                          # 运行日志目录
 ```
+
+## 常见问题：Telegram 视频下载与保存
+
+### Telegram 禁止保存的内容可以下载吗？
+
+对于你已有权观看并获授权保存的内容，可以通过本地捕获尝试保存。工具不会绕过账号权限，也不能保证处理秘密聊天、已过期或仅限单次查看等特殊内容。
+
+### 与 Telegram API 下载器有什么区别？
+
+常见 Telegram Media Downloader 通过 MTProto/API 下载媒体，通常需要 `api_id`、`api_hash` 和用户 Session。本项目直接在 Telegram Desktop 进程内捕获 FFmpeg 读取的原始字节，不需要这些凭据，但需要匹配具体的 Telegram Desktop 版本。
+
+### 需要第三方 DLL 注入器吗？
+
+不需要。控制端会自动检测 Telegram，并通过 `CreateRemoteThread + LoadLibraryW` 完成初始化、注入和卸载。
+
+### 支持批量下载整个 Telegram 频道吗？
+
+当前版本主要针对单个视频的播放与捕获，不是频道批量爬虫。播放结束后触发 EOF 自动补全，适合保存你正在观看且有权保存的视频。
+
+### 支持哪些 Telegram Desktop 版本？
+
+目前验证的是 **Telegram Desktop 7.5.4.0 x64**。其他版本需要重新定位函数地址并更新签名，不能直接保证兼容。
 
 ## 已知限制
 

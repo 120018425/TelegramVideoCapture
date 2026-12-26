@@ -1,14 +1,18 @@
-# Telegram Video Capture
+# Telegram Video Capture – Telegram Video Downloader & Restricted Media Saver for Windows
 
 English | [简体中文](README.md)
 
-A local video capture and lifecycle control tool for **Telegram Desktop x64**. The controller injects a DLL directly and captures original media bytes in Telegram's custom FFmpeg I/O layer. It does not rely on the Telegram API, third-party injectors, Qt, or .NET.
+**Telegram Video Capture** is an open-source **Telegram video downloader and local media capture tool for Windows x64**. It is designed for saving authorized media when Telegram shows “Restrict Saving Content” or a video can be watched but not downloaded. The controller injects a DLL directly and captures original MP4/WebM bytes in Telegram's custom FFmpeg I/O layer, without relying on the Telegram API, third-party injectors, Qt, or .NET.
 
 ![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue) ![C++14](https://img.shields.io/badge/C%2B%2B-14-blue) ![Telegram](https://img.shields.io/badge/Telegram-7.5.4.0-blue) ![UI](https://img.shields.io/badge/UI-Win32-green)
 
-![English UI](docs/images/controller-en-US.png)
+![Telegram video downloader and restricted media saver for Windows - English UI](docs/images/controller-en-US.png)
 
-## Features
+## Why Can a Telegram Video Be Watched but Not Downloaded?
+
+When a Telegram channel or group enables **Restrict Saving Content**, the official client limits forwarding, copying and media downloads while playback still uses local media data. For content you can already view and are authorized to save, this project provides a **local Telegram restricted-media capture solution** with a Windows GUI. No `api_id`, account session or third-party injector is required.
+
+## Telegram Video Download and Capture Features
 
 - Detects the Telegram process, PID and version automatically.
 - Initializes and injects the payload with one click, without an external injector.
@@ -131,6 +135,28 @@ lang/
 capture/                       # Default video directory
 logs/                          # Runtime log directory
 ```
+
+## Telegram Video Download FAQ
+
+### Can I Download Telegram Restricted Content?
+
+For media you can already view and are authorized to save, you can try capturing it locally. This project does not bypass account permissions and does not guarantee support for secret chats, expired media, view-once content or other special playback paths.
+
+### How Is This Different from a Telegram API Downloader?
+
+Typical Telegram Media Downloader projects use MTProto or the Telegram API and often require an `api_id`, `api_hash` and user session. This project captures the original bytes read by FFmpeg inside Telegram Desktop, so those credentials are unnecessary, but the payload must match the installed Telegram Desktop version.
+
+### Do I Need a Third-Party DLL Injector?
+
+No. The controller detects Telegram and performs initialization, injection and unloading through `CreateRemoteThread + LoadLibraryW`.
+
+### Can It Download an Entire Telegram Channel in Bulk?
+
+The current version focuses on capturing individual videos during playback rather than crawling an entire channel. EOF completion finishes the file after playback, which is useful for videos you are watching and authorized to save.
+
+### Which Telegram Desktop Versions Are Supported?
+
+The validated target is **Telegram Desktop 7.5.4.0 x64**. Other builds require updated function addresses and signatures and are not guaranteed to work.
 
 ## Known Limitations
 
