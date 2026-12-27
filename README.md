@@ -1,18 +1,18 @@
-# Telegram Video Capture｜Telegram 视频下载与受限媒体保存工具（Windows x64）
+# Telegram 视频下载工具｜TG 视频下载、受限视频保存 - Telegram Video Capture
 
 [English](README_EN.md) | 简体中文
 
-**Telegram Video Capture** 是一款面向 **Telegram Desktop x64** 的视频下载与本地捕获工具，适用于 Telegram 视频无法下载、频道开启“禁止保存内容”时需要保存已授权媒体的场景。控制端直接注入 DLL，在 Telegram 的 FFmpeg 自定义 I/O 层捕获原始 MP4/WebM 字节，不依赖 Telegram API、第三方注入器、Qt 或 .NET。
+**Telegram Video Capture** 是一款开源的 **Telegram 视频下载器（TG 视频下载工具）**，适用于 **Telegram Desktop x64 / Windows x64**。如果你正在寻找 **Telegram视频下载、TG视频下载、Telegram 视频无限制下载** 的方法，或遇到 **Telegram 视频只能看不能下载、频道或群组禁止保存内容** 的情况，可以用它将自己已有权观看并获授权的视频保存到电脑。控制端直接注入 DLL，在 Telegram 的 FFmpeg 自定义 I/O 层捕获原始 MP4/WebM 字节，不依赖 Telegram API、第三方注入器、Qt 或 .NET。
 
 ![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue) ![C++14](https://img.shields.io/badge/C%2B%2B-14-blue) ![Telegram](https://img.shields.io/badge/Telegram-7.5.4.0-blue) ![UI](https://img.shields.io/badge/UI-Win32-green)
 
 ![Telegram 视频下载与受限媒体保存工具中文界面](docs/images/controller-zh-CN.png)
 
-## Telegram 视频能看却不能下载，怎么办？
+## Telegram 视频只能看不能下载？TG 视频本地保存方法
 
-Telegram 频道或群组开启“禁止保存内容”后，官方客户端会限制转发、复制和媒体保存，但视频播放仍会使用本地媒体数据。对于你已有权观看并获授权保存的内容，本工具提供一种 **Telegram 视频本地捕获与保存方案**：通过 Windows 图形界面完成注入、捕获和卸载，无需申请 `api_id`、提供账号 Session 或使用第三方注入器。
+Telegram 频道或群组开启“禁止保存内容”后，官方客户端会限制转发、复制和媒体保存，但视频播放仍会使用本地媒体数据。对于你已有权观看并获授权保存的内容，本工具提供一种 **Telegram / TG 视频下载、本地捕获与保存方案**：通过 Windows 图形界面完成注入、捕获和卸载，无需申请 `api_id`、提供账号 Session 或使用第三方注入器。
 
-## Telegram 视频下载与捕获功能
+## Telegram / TG 视频下载与捕获功能
 
 - 自动检测 Telegram 进程、PID 和版本。
 - 一键初始化并注入 DLL，无需第三方注入工具。
@@ -136,7 +136,15 @@ capture/                       # 默认视频目录
 logs/                          # 运行日志目录
 ```
 
-## 常见问题：Telegram 视频下载与保存
+## 常见问题：Telegram / TG 视频下载与保存
+
+### TG 视频怎么下载到电脑？
+
+在 Windows 上运行本工具，注入匹配版本的 Telegram Desktop，完整播放要保存的视频，日志出现 `Capture: COMPLETE` 后即可打开视频目录查看 MP4/WebM 文件。具体操作见[快速开始](#快速开始)。
+
+### “Telegram 视频无限制下载”是什么意思？
+
+很多用户用“Telegram 视频无限制下载”搜索官方客户端没有下载按钮、频道禁止保存内容时的视频保存方法。本项目面向已经能够观看且获授权保存的视频，通过播放与本地捕获生成文件；具体适用范围和限制见[已知限制](#已知限制)。
 
 ### Telegram 禁止保存的内容可以下载吗？
 

@@ -1,18 +1,18 @@
-# Telegram Video Capture – Telegram Video Downloader & Restricted Media Saver for Windows
+# Telegram Video Downloader for Windows | TG Video Downloader - Telegram Video Capture
 
 English | [简体中文](README.md)
 
-**Telegram Video Capture** is an open-source **Telegram video downloader and local media capture tool for Windows x64**. It is designed for saving authorized media when Telegram shows “Restrict Saving Content” or a video can be watched but not downloaded. The controller injects a DLL directly and captures original MP4/WebM bytes in Telegram's custom FFmpeg I/O layer, without relying on the Telegram API, third-party injectors, Qt, or .NET.
+**Telegram Video Capture** is an open-source **Telegram video downloader, TG video downloader and local media saver for Windows x64**. If you need to **download Telegram videos to a PC**, save a Telegram video that can be watched but not downloaded, or find a **Telegram restricted content downloader**, this tool can capture media you are authorized to save without using the Telegram API. The controller injects a DLL directly and captures original MP4/WebM bytes in Telegram's custom FFmpeg I/O layer, without third-party injectors, Qt, or .NET.
 
 ![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue) ![C++14](https://img.shields.io/badge/C%2B%2B-14-blue) ![Telegram](https://img.shields.io/badge/Telegram-7.5.4.0-blue) ![UI](https://img.shields.io/badge/UI-Win32-green)
 
 ![Telegram video downloader and restricted media saver for Windows - English UI](docs/images/controller-en-US.png)
 
-## Why Can a Telegram Video Be Watched but Not Downloaded?
+## How to Download Telegram Videos That Can Be Watched but Not Saved?
 
-When a Telegram channel or group enables **Restrict Saving Content**, the official client limits forwarding, copying and media downloads while playback still uses local media data. For content you can already view and are authorized to save, this project provides a **local Telegram restricted-media capture solution** with a Windows GUI. No `api_id`, account session or third-party injector is required.
+When a Telegram channel or group enables **Restrict Saving Content**, the official client limits forwarding, copying and media downloads while playback still uses local media data. For content you can already view and are authorized to save, this project provides a **Telegram restricted video download and local capture solution** with a Windows GUI. No `api_id`, account session or third-party injector is required.
 
-## Telegram Video Download and Capture Features
+## Telegram / TG Video Download and Capture Features
 
 - Detects the Telegram process, PID and version automatically.
 - Initializes and injects the payload with one click, without an external injector.
@@ -136,9 +136,13 @@ capture/                       # Default video directory
 logs/                          # Runtime log directory
 ```
 
-## Telegram Video Download FAQ
+## Telegram / TG Video Download FAQ
 
-### Can I Download Telegram Restricted Content?
+### How Do I Download a TG Video to My PC?
+
+Run the tool on Windows, inject it into a supported Telegram Desktop version, play the video completely, and wait for `Capture: COMPLETE`. You can then open the video directory to find the MP4/WebM file. See [Quick Start](#quick-start) for the full steps.
+
+### Can I Download Telegram Restricted Videos or “Restrict Saving Content” Media?
 
 For media you can already view and are authorized to save, you can try capturing it locally. This project does not bypass account permissions and does not guarantee support for secret chats, expired media, view-once content or other special playback paths.
 
